@@ -126,14 +126,14 @@ function placar() {
 }
 function desenha() { placar(); $('#tela').innerHTML = { trilha, treino, plano }[V](); }
 function trilha() {
-  const p = prox(), hoje = E.dias[dia()] || 0, X = [160, 232, 160, 88], n = Object.keys(E.feitas).filter(lic).length;
-  return `<section id="heroi"><div class="cx"><div><h1>Aprenda a criar ideias que pegam</h1><p>Lições de dois a três minutos sobre o livro “Contágio”. Em cada unidade, você aplica o conceito em um projeto seu.</p>
+  const p = prox(), hoje = E.dias[dia()] || 0, X = [160, 232, 160, 88, 160], n = Object.keys(E.feitas).filter(lic).length;
+  return `<section id="heroi"><div class="cx"><div><h1>Aprenda a criar ideias que pegam</h1><p>Lições de dois a três minutos sobre o livro “Contágio”, com exemplos de impressão 3D. Em cada unidade, você aplica o conceito em um projeto seu.</p>
   ${p ? `<button class="b" data-aula="${p.id}">${n ? 'Continuar' : 'Começar'}: ${p.nome}</button>` : '<button class="b" data-ir="plano">Curso completo. Ver meu plano</button>'}
   <button class="b cl" id="instala" ${instala ? '' : 'hidden'}>Instalar no celular</button>
   <div class="meta">${hoje >= META ? 'Meta de hoje cumprida' : 'Meta de hoje'}: ${hoje} de ${META} XP<div class="bar"><i style="width:${Math.min(100, hoje / META * 100)}%"></i></div></div></div>${CENA}</div></section>` +
   CURSO.map((u, k) => `<section class="un" id="${u.id}" style="${vars(u)}"><svg class="onda" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V${k % 2 ? 6 : 24}C300 ${k % 2 ? 46 : -14} 800 ${k % 2 ? -14 : 46} 1200 ${k % 2 ? 24 : 6}V34z"/></svg>
   <div class="cx"><div class="txt">${arte(u.arte)}<h2>${u.nome}</h2><p>${u.ideia}</p></div>
-  <div class="trilha"><svg viewBox="0 0 320 560" aria-hidden="true"><path d="M160 45C250 90 250 140 232 185S170 280 160 325 70 420 88 465" fill="none" stroke="${u.fg}" stroke-opacity=".45" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/></svg>
+  <div class="trilha" style="height:${(u.licoes.length + 1) * 140}px"><svg viewBox="0 0 320 ${(u.licoes.length + 1) * 140}" aria-hidden="true"><path d="M160 45C250 90 250 140 232 185S170 280 160 325 70 420 88 465${u.licoes.length > 3 ? 'S150 560 160 605' : ''}" fill="none" stroke="${u.fg}" stroke-opacity=".45" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/></svg>
   ${LIC.filter(l => l.u === u).map((l, i) => { const f = E.feitas[l.id], at = p?.id === l.id; return `<div class="pt" style="left:${X[i]}px;top:${i * 140}px"><button class="no ${f ? 'ok' : at ? 'at' : 'tr'}" data-aula="${l.id}" aria-label="${esc(l.nome)}${f ? ', concluída' : at ? ', próxima' : ', bloqueada'}">${l.missao ? I.lapis : f ? I.ok : at ? I.estrela : I.cad}</button>${f && !l.missao ? estrelas(f, u.id === 'u7' ? '#fff5' : '#0003') : ''}<span>${l.missao ? 'Missão: ' : ''}${l.nome}</span></div>`; }).join('')}</div></div></section>`).join('');
 }
 function treino() {

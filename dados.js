@@ -29,9 +29,9 @@ const CURSO = [
     {k:'g',q:'Conteúdo contagiante não nasce pronto: ele é ___.',a:['projetado'],x:['sorteado','comprado','copiado'],w:'Os princípios aumentam as chances. Nenhum método garante que algo viralize.'}
   ]}],
   missao:{ nome:'Escolha o alvo', q:[
-    ['O que exatamente você quer que as pessoas comentem?','Ex.: “a loja que imprime sua peça quebrada em 24 horas”.'],
-    ['Quem conta para quem, e em que momento?','Ex.: um técnico conta para outro quando falta uma peça de reposição.'],
-    ['Por que hoje quase ninguém comenta?','Ex.: o serviço funciona, mas não tem nada que surpreenda.']]}
+    ['O que exatamente você quer que as pessoas comentem?','Ex.: “o site que mostra se o preço da impressora caiu mesmo”.'],
+    ['Quem conta para quem, e em que momento?','Ex.: um maker conta para o amigo que está escolhendo a primeira impressora.'],
+    ['Por que hoje quase ninguém comenta?','Ex.: o post explica bem, mas não lembra ninguém em especial.']]}
 },
 { id:'u1', nome:'Moeda social', cor:'#6a35ff', tom:'#4a1dcc', fg:'#ffffff', arte:'cabine',
   ideia:'Compartilhamos o que nos faz parecer bem.',
@@ -58,11 +58,18 @@ const CURSO = [
     {k:'s',q:'Escassez ou exclusividade?',c:['Escassez','Exclusividade'],i:[['Só 50 unidades',0],['Só para convidados',1],['Só até domingo',0],['Só para membros',1]],w:'As duas elevam o valor percebido. Use com verdade: escassez falsa destrói confiança.'},
     {k:'t',q:'Pagar pessoas para indicar é sempre a melhor forma de gerar indicação.',a:false,w:'O pagamento pode apagar a vontade espontânea. Quando ele acaba, a indicação também acaba. Moeda social dura mais.'},
     {k:'g',q:'Três formas de criar moeda social: achar o ___, usar mecânica de ___ e fazer a pessoa se sentir de ___.',a:['notável','jogo','dentro'],x:['longe','preço'],w:'Você já tem as três. Agora falta aplicar.'}
+  ]},
+  { id:'u1d', nome:'Maker bem na foto', p:[
+    {k:'c',t:'O que o maker ganha ao enviar?',b:'Quem manda um post nosso para um amigo também fala de si. Pode parecer quem resolve, quem descobriu antes ou quem entende do assunto. Antes de publicar, defina qual dessas imagens o post entrega.'},
+    {k:'q',q:'Qual gancho dá mais moeda social a quem envia?',o:['“O erro que quase todo mundo comete com PLA”','“Conheça os principais tipos de filamento do mercado”','“Dicas de impressão 3D para você”','“Novo post no perfil, confira”'],w:'Quem envia o primeiro parece saber algo que os outros não sabem. Só use “quase todo mundo” se você puder sustentar.'},
+    {k:'s',q:'O gancho é notável ou comum?',c:['Notável','Comum'],i:[['Peça de PLA vira macarrão dentro do carro',0],['Impressão com muita qualidade',1],['Duas peças de 80 g, uma leva 4 vezes mais tempo',0],['Tudo sobre impressoras 3D',1]],w:'Os notáveis mostram uma cena ou quebram uma expectativa. Os comuns servem para qualquer perfil.'},
+    {k:'t',q:'Para ser notável, a peça precisa ser grande ou difícil de imprimir.',a:false,w:'Uma peça simples que resolve um problema inesperado também rende conversa.'},
+    {k:'g',q:'Antes de publicar, pergunte: quem ___ este post vai ___ o quê?',a:['enviar','parecer'],x:['imprimir','pagar'],w:'Se a resposta for “nada”, o gancho ainda fala só de nós.'}
   ]}],
   missao:{ nome:'Crie sua moeda social', q:[
     ['Qual fato sobre o seu projeto faria alguém dizer “sério?”','Ex.: uma peça impressa em 3D segura o peso de uma pessoa.'],
-    ['Como quem compartilha fica bem na foto?','Ex.: parece ser quem sempre sabe resolver.'],
-    ['O que você pode oferecer só para quem é de dentro?','Ex.: acesso antecipado para os 30 primeiros clientes.']]}
+    ['Como quem compartilha fica bem na foto?','Ex.: parece o amigo que entende de filamento.'],
+    ['O que você pode oferecer só para quem é de dentro?','Ex.: bastidores da Expo3DBr antes de todo mundo.']]}
 },
 { id:'u2', nome:'Gatilhos', cor:'#ffa51f', tom:'#d67c00', fg:'#1c1033', arte:'cafe',
   ideia:'O que está no topo da mente vai para a ponta da língua.',
@@ -89,11 +96,18 @@ const CURSO = [
     {k:'q',q:'Num refeitório, qual frase aumentou o consumo de frutas e verduras?',o:['A que citava a bandeja usada ali','A mais elogiada pelos alunos','A que explicava as vitaminas','A que assustava com doenças'],w:'Os alunos acharam a frase da bandeja sem graça. Mesmo assim, o consumo subiu 25%, porque a bandeja estava na mão deles.'},
     {k:'t',q:'Uma resenha negativa pode aumentar as vendas.',a:true,w:'Vale para o que ninguém conhecia. No estudo citado, resenhas ruins elevaram em 45% as vendas de livros de autores novos. Para famosos, prejudicaram.'},
     {k:'q',q:'Você vende peças para bicicleta. Qual gatilho passa nos três testes?',o:['O barulho da corrente ao pedalar','O verão','A cor azul','O Dia Nacional do Ciclista'],w:'O barulho é frequente, específico e surge enquanto a pessoa usa a bicicleta.'}
+  ]},
+  { id:'u2d', nome:'Pistas da bancada', p:[
+    {k:'c',t:'O dia do maker é cheio de pistas',b:'O rolo que acaba, a primeira camada que não gruda, os fios na peça, o suporte que não sai. Cada cena pode lembrar um conteúdo nosso, se a ligação for clara e repetida.'},
+    {k:'q',q:'Você quer que lembrem do nosso guia sobre fios na peça. Qual é o melhor gatilho?',o:['Tirar da mesa uma peça cheia de teias','O aniversário da impressora','A cor do filamento que está na máquina','O início do mês'],w:'A cena é específica e surge bem na hora em que a pessoa precisa da solução.'},
+    {k:'m',q:'Ligue a pista ao conteúdo',p:[['Peça cheia de fios','Guia de stringing'],['Cliente pede orçamento','Conta do preço'],['Peça que vai ficar no sol','PLA ou PETG?'],['Vontade de trocar de máquina','Comparador do Confia Maker']]},
+    {k:'s',q:'Que tipo de conversa cada conteúdo tende a gerar?',c:['Imediata','Contínua'],i:[['Vídeo do dia de abertura da Expo3DBr',0],['Dica ligada à primeira camada',1],['Anúncio de uma novidade',0],['Dica ligada a cada orçamento',1]],w:'Evento e novidade dão pico. Rotina traz a lembrança de volta. O calendário precisa dos dois.'},
+    {k:'t',q:'Repetir a mesma ligação em vários posts pode fortalecer o gatilho.',a:true,w:'O elo entre a pista e a ideia se forma com repetição. Mude o exemplo e mantenha a ligação.'}
   ]}],
   missao:{ nome:'Plante um gatilho', q:[
-    ['Que pistas o seu público vê todo dia ou toda semana?','Ex.: gaveta que emperra, cabo solto na mesa, café das 15h.'],
-    ['Qual delas passa em frequência, força e proximidade?','Ex.: cabo solto. Aparece todo dia, bem ao lado do computador de onde a pessoa compra.'],
-    ['Escreva uma frase que ligue a pista ao seu projeto.','Ex.: “Cabo caiu? Tem peça para isso.”']]}
+    ['Que pistas o seu público vê todo dia ou toda semana?','Ex.: rolo acabando, primeira camada soltando, cliente pedindo orçamento.'],
+    ['Qual delas passa em frequência, força e proximidade?','Ex.: pedido de orçamento. Aparece toda semana, bem na hora de fazer a conta.'],
+    ['Escreva uma frase que ligue a pista ao seu projeto.','Ex.: “Pediram orçamento? Faça a conta antes de responder.”']]}
 },
 { id:'u3', nome:'Emoção', cor:'#ff4d8d', tom:'#cc2463', fg:'#1c1033', arte:'violao',
   ideia:'Quando nos importamos, compartilhamos.',
@@ -118,6 +132,13 @@ const CURSO = [
     {k:'q',q:'O vídeo “Parisian Love”, do Google, mostrava só buscas. Por que emocionava?',o:['As buscas contavam um romance','Tinha atores de cinema famosos','Explicava o algoritmo','Era muito longo'],w:'De “estudar em Paris” até “como montar um berço”. O produto virou parte da vida de alguém.'},
     {k:'g',q:'Em vez de listar ___, mire no ___.',a:['recursos','sentimento'],x:['clientes','desconto'],w:'O dado convence depois. A emoção faz a pessoa se mexer.'},
     {k:'q',q:'Qual abertura de vídeo tem mais ativação?',o:['“Ele jogou fora o que valia mil reais”','“Hoje falaremos de qualidade”','“Somos líderes em soluções”','“Conheça a nossa linha completa de produtos”'],w:'A primeira causa um incômodo imediato. Se for verdade, prende.'}
+  ]},
+  { id:'u3d', nome:'A peça do avô', p:[
+    {k:'c',t:'Ninguém se emociona com altura de camada',b:'A configuração é o meio. A emoção está no que a peça muda: o rádio do avô que volta a tocar, o brinquedo que não vai para o lixo, a primeira venda de quem começou no quarto.'},
+    {k:'o',q:'Suba da configuração até a emoção',a:['Ajustei a tolerância do encaixe','Para o botão servir no rádio antigo','Para o rádio voltar a tocar','Para a família ouvir de novo o rádio do avô'],w:'O vídeo pode mostrar a tolerância. O gancho deve morar no último degrau.'},
+    {k:'q',q:'Qual abertura de Reels tem mais ativação?',o:['“12 horas de impressão. Olha o que aconteceu.”','“Hoje vou mostrar as configurações que eu usei”','“Mais um projeto finalizado”','“Fala, pessoal, tudo bem?”'],w:'A primeira cria tensão. Só funciona se o vídeo entregar algo à altura.'},
+    {k:'s',q:'Alta ou baixa ativação?',c:['Alta','Baixa'],i:[['Rir de uma impressão que virou espaguete',0],['Achar a peça “bonitinha”',1],['Espanto com uma peça gigante',0],['Ficar satisfeito com o acabamento',1]],w:'Falha engraçada e peça impressionante agitam. Satisfação deixa a pessoa quieta.'},
+    {k:'t',q:'Mostrar uma falha de impressão sempre afasta o público.',a:false,w:'Falha gera riso, tensão e identificação. Todo maker já passou por uma.'}
   ]}],
   missao:{ nome:'Suba até a emoção', q:[
     ['O que o seu projeto faz? Pergunte “por que isso importa?” três vezes.','Ex.: conserta peças → evita jogar fora → preserva algo querido → mantém viva uma lembrança.'],
@@ -149,11 +170,18 @@ const CURSO = [
     {k:'t',q:'Para evitar um comportamento, o melhor é mostrar quanta gente o pratica.',a:false,w:'Mostre o que as pessoas deveriam fazer. Destaque o exemplo bom.'},
     {k:'c',t:'Corrija a percepção',b:'Numa universidade do Arizona, alunos achavam que todos bebiam demais. A campanha mostrou o dado real: a maioria tomava pouco. O consumo pesado caiu quase 30%.'},
     {k:'g',q:'Mostre o comportamento que você ___, em vez do que quer ___.',a:['deseja','evitar'],x:['vende','medir'],w:'O holofote multiplica aquilo que ilumina.'}
+  ]},
+  { id:'u4d', nome:'A peça que se apresenta', p:[
+    {k:'c',t:'A peça sai da impressora e some',b:'Um bom suporte fica atrás da mesa, e ninguém pergunta por ele. Para o uso gerar conversa, a peça precisa ser vista ou deixar um sinal de onde veio.'},
+    {k:'s',q:'Fácil ou difícil de ver?',c:['Fácil de ver','Difícil de ver'],i:[['Chaveiro impresso na mochila',0],['Engrenagem dentro da máquina',1],['Credencial da Expo3DBr no peito',0],['Organizador dentro da gaveta',1]],w:'O que fica escondido precisa de ajuda: um vídeo, uma foto do cliente ou um sinal na embalagem.'},
+    {k:'q',q:'Como deixar um resíduo visível depois da Expo3DBr?',o:['Dar uma peça que a pessoa use no dia a dia','Mandar um e-mail longo de agradecimento','Guardar as fotos do evento no computador','Trocar o banner do site'],w:'O evento acaba, e a peça continua à vista. Quem pergunta sobre ela ouve falar da feira.'},
+    {k:'q',q:'Queremos que seguidores postem o que imprimiram. Qual chamada é melhor?',o:['“Olha o que vocês imprimiram esta semana”','“Quase ninguém manda foto, que pena”','“Só três pessoas participaram até agora”','“Parem de só olhar”'],w:'Ela mostra gente participando. As outras ensinam que o normal é não participar. Peça autorização antes de repostar.'},
+    {k:'g',q:'Se o uso é ___, crie um sinal ___.',a:['escondido','visível'],x:['caro','rápido'],w:'Vale para a peça, para o curso e para o evento.'}
   ]}],
   missao:{ nome:'Torne visível', q:[
     ['Hoje, quem está de fora percebe que alguém usa o seu projeto? Como?','Ex.: não. A peça fica dentro da gaveta.'],
-    ['Que resíduo visível você pode deixar depois do uso?','Ex.: um chaveiro com código que leva ao vídeo do conserto.'],
-    ['Que prova social real você já tem para mostrar?','Ex.: fotos enviadas por clientes, com autorização.']]}
+    ['Que resíduo visível você pode deixar depois do uso?','Ex.: um chaveiro impresso, com código que leva ao vídeo.'],
+    ['Que prova social real você já tem para mostrar?','Ex.: fotos de peças enviadas por seguidores, com autorização.']]}
 },
 { id:'u5', nome:'Valor prático', cor:'#b9e82f', tom:'#86b300', fg:'#1c1033', arte:'milho',
   ideia:'Notícia útil viaja porque ajudar faz bem.',
@@ -180,6 +208,14 @@ const CURSO = [
     {k:'q',q:'Um curso custa R$ 1.200, com 15% de desconto. O que você escreve?',o:['R$ 180 de desconto','15% de desconto','Oferta exclusiva','Menos de R$ 1.200'],w:'Acima de 100, use o valor: 15% de 1.200 = 180.'},
     {k:'t',q:'Restrições, como prazo ou limite por cliente, podem fazer a oferta parecer melhor.',a:true,w:'O limite sinaliza que a oferta é boa. Precisa ser real.'},
     {k:'g',q:'Abaixo de 100, use ___. Acima de 100, use ___.',a:['porcentagem','dinheiro'],x:['urgência','silêncio'],w:'É a regra mais rápida de aplicar do livro inteiro.'}
+  ]},
+  { id:'u5d', nome:'O caso PLA ou PETG', p:[
+    {k:'c',t:'O carrossel que foi mais enviado',b:'Publicamos três carrosséis na mesma leva: PLA ou PETG, velocidade e fios na peça. Curtidas e salvamentos foram parecidos. Os envios, não: PLA ou PETG disparou na frente e alcançou muito mais gente.'},
+    {k:'q',q:'Qual é a explicação mais provável?',o:['Ele resolve uma escolha que muita gente enfrenta','Ele tinha mais termos técnicos que os outros dois','Ele era o mais bonito dos três','Ele falava de uma marca famosa'],w:'Peça derretida no carro é uma dor fácil de reconhecer. É uma hipótese forte, mas são só três posts: continue testando.'},
+    {k:'q',q:'Qual frase da legenda ajuda mais a gerar envio?',o:['“Manda pra aquele amigo que imprime tudo em PLA”','“Compartilhe este conteúdo com todos os seus contatos”','“Curta e siga para mais dicas”','“O que você achou?”'],w:'Ela põe uma pessoa específica na cabeça do leitor. “Compartilhe” não lembra ninguém.'},
+    {k:'s',q:'O formato tende a ser mais enviado ou mais salvo?',c:['Enviado','Salvo'],i:[['PETG ou ABS?',0],['Tabela com sete ajustes de retração',1],['Imprimir ou comprar pronto?',0],['Passo a passo completo de calibração',1]],w:'Escolha simples lembra um amigo. Aula densa vira consulta. Os dois servem, com metas diferentes.'},
+    {k:'t',q:'Um post técnico com muitos salvamentos e poucos envios fracassou.',a:false,w:'Ele constrói autoridade e faz a pessoa voltar. Só não cobre dele o alcance de um debate simples.'},
+    {k:'o',q:'Monte um carrossel feito para ser enviado',a:['Uma dor que todos reconhecem','Uma escolha entre duas opções','A regra simples para decidir','O pedido para mandar a um amigo específico'],w:'Foi esse o caminho do PLA ou PETG. Compare materiais e usos, e evite briga de marca.'}
   ]}],
   missao:{ nome:'Embale algo útil', q:[
     ['Que problema chato você sabe resolver em um minuto?','Ex.: descobrir quanto custa de verdade uma impressão.'],
@@ -209,9 +245,16 @@ const CURSO = [
     {k:'g',q:'Viralidade ___: a história não funciona sem a sua ___.',a:['valiosa','marca'],x:['barata','sorte'],w:'Teste: conte a história sem citar o produto. Se ela continua boa, há um problema.'},
     {k:'q',q:'Você vende peças de reposição. Qual vídeo tem viralidade valiosa?',o:['Uma avó volta a usar o rádio graças a uma peça','Um gato dança na oficina','Um desafio de dança com a equipe','Um sorteio de celular'],w:'Sem a peça, não há final. As outras ideias servem para qualquer empresa.'},
     {k:'o',q:'Ordene do que some primeiro ao que mais resiste',a:['O endereço da loja','O nome do ajudante','O problema do cliente e como a peça o resolveu'],w:'Ponha a marca onde a memória não apaga: na solução.'}
+  ]},
+  { id:'u6d', nome:'A impressão no enredo', p:[
+    {k:'c',t:'Tire a impressora da história',b:'Se o vídeo continua igual sem a impressão 3D, ela virou enfeite. Se o final deixa de existir, você tem um cavalo de Troia. Faça o mesmo teste com o Confia Maker, com a Expo3DBr e com um patrocinador.'},
+    {k:'s',q:'A mensagem está dentro da história?',c:['Dentro','Fora'],i:[['A peça impressa faz o rádio tocar',0],['Dança da moda ao lado da impressora',1],['O histórico de preços evita uma compra ruim',0],['Sorteio de celular no perfil',1]],w:'Conte cada uma sem a impressão ou sem o site. As de dentro desmontam.'},
+    {k:'q',q:'Qual roteiro divulga melhor o Confia Maker?',o:['Alguém quase compra, confere o preço e muda de ideia','Uma lista com todas as funções do site','Um meme do momento com o logotipo no fim','Um texto dizendo que o site é confiável'],w:'O site é a virada da trama. Não dá para recontar a história sem ele. Use um caso real.'},
+    {k:'o',q:'Ordene um Reels de conserto',a:['O objeto parado e o que ele significa','A tentativa de comprar a peça','A peça modelada e impressa','O objeto funcionando na mão do dono'],w:'Problema, tentativa, virada e resultado. A impressão fica onde a história não vive sem ela.'},
+    {k:'t',q:'Em um vídeo patrocinado, basta o logotipo aparecer no fim.',a:false,w:'O que é detalhe some quando a história é recontada. Dê ao produto um papel na trama e identifique a publicidade.'}
   ]}],
   missao:{ nome:'Construa seu cavalo', q:[
-    ['Que história real mostra o seu projeto resolvendo algo?','Ex.: cliente recuperou o rádio do avô.'],
+    ['Que história real mostra o seu projeto resolvendo algo?','Ex.: um seguidor recuperou o rádio do avô.'],
     ['Conte em três frases: problema, virada e resultado.','Ex.: O botão quebrou. Ninguém vendia. Imprimimos um igual, e o rádio tocou.'],
     ['Conte sem citar seu projeto. O que quebra na história?','Ex.: sem a impressão da peça, o rádio não volta a tocar.']]}
 },
@@ -235,6 +278,7 @@ const CURSO = [
   { id:'u7c', nome:'Desafio final', sorteio:12, p:[] }],
   missao:{ nome:'Plano de sete dias', q:[
     ['Quais dois princípios você vai testar primeiro? Por quê?','Ex.: valor prático e público, porque custam pouco.'],
-    ['O que você vai publicar ou mudar em sete dias?','Ex.: um vídeo de 40 segundos e um cartão novo na embalagem.'],
-    ['Que número vai mostrar se funcionou?','Ex.: envios por visualização e pedidos que citam indicação.']]}
+    ['O que você vai publicar ou mudar em sete dias?','Ex.: um carrossel “X ou Y” e um Reels de conserto.'],
+    ['Que número vai mostrar se funcionou?','Ex.: envios divididos pelo alcance, comparados com os seus últimos posts.'],
+    ['Escreva o post: gancho, regra simples e “manda pra aquele amigo que…”.','Ex.: “PLA ou PETG?” Vai pegar sol? PETG. Manda pra aquele amigo que imprime tudo em PLA.']]}
 }];
