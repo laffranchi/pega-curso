@@ -127,7 +127,7 @@ function placar() {
 function desenha() { placar(); $('#tela').innerHTML = { trilha, treino, plano }[V](); }
 function trilha() {
   const p = prox(), hoje = E.dias[dia()] || 0, X = [160, 232, 160, 88, 160], n = Object.keys(E.feitas).filter(lic).length;
-  return `<section id="heroi"><div class="cx"><div><h1>Aprenda a criar ideias que pegam</h1><p>Lições de dois a três minutos sobre o livro “Contágio”, com exemplos de impressão 3D. Em cada unidade, você aplica o conceito em um projeto seu.</p>
+  return `<section id="heroi"><div class="cx"><div><h1>Aprenda a criar ideias que pegam</h1><p>Lições de dois a três minutos com as ideias do livro “Contágio”, aplicadas à impressão 3D. No fim de cada unidade, você escreve algo para usar no seu próximo post.</p>
   ${p ? `<button class="b" data-aula="${p.id}">${n ? 'Continuar' : 'Começar'}: ${p.nome}</button>` : '<button class="b" data-ir="plano">Curso completo. Ver meu plano</button>'}
   <button class="b cl" id="instala" ${instala ? '' : 'hidden'}>Instalar no celular</button>
   <div class="meta">${hoje >= META ? 'Meta de hoje cumprida' : 'Meta de hoje'}: ${hoje} de ${META} XP<div class="bar"><i style="width:${Math.min(100, hoje / META * 100)}%"></i></div></div></div>${CENA}</div></section>` +
@@ -138,7 +138,7 @@ function trilha() {
 }
 function treino() {
   const m = Object.keys(E.miss).filter(i => E.miss[i] > 0 && passo(i)), ok = m.length || TODOS.some(p => p.k !== 'c' && E.feitas[p.l.id]);
-  const c = [['Blendtec', 'Mostre o lado extremo de um produto comum.'], ['Bar secreto', 'Faça quem conta parecer bem informado.'], ['Kit Kat e café', 'Ligue a marca a um hábito frequente.'], ['Violão quebrado', 'Emoção forte move, satisfação morna não.'], ['Fones brancos', 'Deixe o uso à vista de quem ainda não comprou.'], ['Regra dos 100', 'Abaixo de 100, porcentagem. Acima, dinheiro.'], ['Homem de tutu', 'Marca fora da história é esquecida.']];
+  const c = [['Liquidificador', 'Teste a peça na frente da câmera.'], ['Bar secreto', 'Dê algo que a pessoa tenha orgulho de contar.'], ['Kit Kat e café', 'Ligue seu post a uma cena da bancada.'], ['Rádio do avô', 'Comece pela pessoa. A configuração vem depois.'], ['Fones brancos', 'Mostre a peça na mão de quem usa.'], ['Regra dos 100', 'Menos de R$ 100, desconto em %. Mais, em reais.'], ['Homem de tutu', 'Se a história funciona sem você, mude o roteiro.']];
   return `<section class="pag" id="pag-treino"><div class="cx"><div class="tre"><div><h1>Treino rápido</h1><p>${m.length ? `Você tem ${m.length} ${m.length > 1 ? 'exercícios' : 'exercício'} para rever. Eles aparecem primeiro.` : ok ? 'Oito exercícios do que você já estudou.' : 'Termine a primeira lição para liberar o treino.'}</p><div class="lin"><button class="b" id="treinar" ${ok ? '' : 'disabled'}>Treinar agora</button></div></div>${zuzu(m.length ? 'uau' : 'festa', '#ffd02e', '#e0a800')}</div>
   <h2>Casos para lembrar</h2><div class="casos">${c.map(x => `<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>`;
 }
@@ -151,7 +151,7 @@ function plano() {
   ${S.includes(u) ? `<div class="nota" role="group" aria-label="Nota de ${u.nome}"><span>Hoje, está em</span>${[1, 2, 3, 4, 5].map(n => `<button data-nota="${u.id}-${n}" class="${n <= p.s[u.id] ? 'on' : ''}" aria-pressed="${n === p.s[u.id]}">${n}</button>`).join('')}</div>` : ''}
   ${p.r[u.id]?.some(Boolean) ? `<dl>${u.missao.q.map((q, i) => p.r[u.id][i] ? `<div><dt>${q[0]}</dt><dd>${esc(p.r[u.id][i])}</dd></div>` : '').join('')}</dl>` : ''}</article>`).join('') +
   `<div class="lin"><button class="b" id="copia">Copiar plano</button><button class="b cl" id="apaga">Excluir projeto</button></div>` : `<div class="tre">${zuzu('feliz')}<p>Crie um projeto para começar. Vale um produto, um canal, um serviço ou uma campanha.</p></div>`}
-  <div class="guarda"><h2>Seu progresso</h2><p>Salvo sozinho neste aparelho a cada resposta. Para levar a outro aparelho, copie o código lá de onde você estudou e cole no outro. O app junta os dois sem perder nada.</p><div class="lin"><button class="b pq" id="leva">Copiar código</button><button class="b cl pq" id="traz">Colar código</button></div></div></div></section>`;
+  <div class="guarda"><h2>Seu progresso</h2><p>Salvo sozinho neste aparelho a cada resposta. Para levar a outro aparelho, copie o código lá de onde você estudou e cole no outro. O app junta os dois sem perder nada.</p><div class="lin"><button class="b pq" id="leva">Copiar código</button><button class="b cl pq" id="traz">Colar código</button><button class="b cl pq" id="zera">Zerar progresso</button></div></div></div></section>`;
 }
 
 /* ---------- lição ---------- */
@@ -177,15 +177,18 @@ function mostra() {
 const pe = (cls, msg, bt, fn, off) => { const p = $('#pe'); p.className = cls; p.innerHTML = `<div><div class="msg" role="status">${msg}</div><button class="b" id="vai" ${off ? 'disabled' : ''}>${bt}</button></div>`; $('#vai').onclick = fn; };
 const libera = v => { $('#vai').disabled = !v; };
 const HUM = ['feliz', 'uau'];
+// último cartão antes do exercício, para reler sem sair da pergunta
+const dica = p => { const i = +p.id.split('.')[1]; return p.l.p.slice(0, i).reverse().find(x => x.k === 'c'); };
 function rodada() {
   $('.topo .bar i', aula).style.width = A.feito / A.tot * 100 + '%'; $('#combo').textContent = A.combo > 1 ? A.combo + ' seguidas' : '';
   if (A.i >= A.q.length) return conclui();
   const p = passo(A.q[A.i]), m = $('#meio'); m.scrollTop = 0;
   if (p.k === 'c') {
-    m.innerHTML = `<div id="ex"><div class="fala">${zuzu(HUM[A.i % 2])}</div><div class="cartao"><h2 tabindex="-1">${p.t}</h2><p>${p.b}</p></div></div>`;
+    m.innerHTML = `<div id="ex"><div class="fala">${zuzu(HUM[A.i % 2])}</div><div class="cartao"><h2 tabindex="-1">${p.t}</h2><p>${p.b}</p>${p.n ? `<p style="margin-top:14px"><b>Na prática:</b> ${p.n}</p>` : ''}</div></div>`;
     ex = null; pe('', '', 'Entendi', () => { A.feito++; A.i++; nota([520]); rodada(); });
   } else {
-    m.innerHTML = `<div id="ex"><div class="fala">${zuzu(A.er.includes(p.id) ? 'triste' : HUM[A.i % 2])}<h2 tabindex="-1">${p.k === 'g' ? 'Complete a frase' : p.q}</h2></div><div id="corpo"></div></div>`;
+    m.innerHTML = `<div id="ex"><div class="fala">${zuzu(A.er.includes(p.id) ? 'triste' : HUM[A.i % 2])}<h2 tabindex="-1">${p.k === 'g' ? 'Complete a frase' : p.q}</h2></div><div id="corpo"></div>${dica(p) ? '<div class="lin" style="margin-top:18px"><button class="b cl pq" id="rever">Rever a explicação</button></div>' : ''}</div>`;
+    const dc = dica(p); if (dc) $('#rever').onclick = () => pergunta(dc.t, dc.b + (dc.n ? ' Na prática: ' + dc.n : ''), [['Voltar à pergunta']]);
     pe('', A.er.includes(p.id) ? 'Mais uma tentativa' : '', 'Verificar', () => { const r = ex.ver(); julga(p, r[0], r[1]); }, true);
     ex = TIPOS[p.k](p, $('#corpo')) || {};
   }
@@ -248,10 +251,13 @@ function missao(u) {
     const ir = () => { const n = $('#np').value.trim(); if (n) { criaProj(n); missao(u); } }; pe('', '', 'Criar projeto', ir, true); $('#np').oninput = e => libera(e.target.value.trim()); $('#np').onkeydown = e => e.key === 'Enter' && ir(); $('#np').focus(); return;
   }
   const r = p.r[u.id] || [];
-  $('#meio').innerHTML = `<div id="ex" style="justify-content:flex-start"><div class="fala">${zuzu('feliz')}<div><h2 tabindex="-1">${u.missao.nome}</h2><p>Projeto: ${esc(p.n)}</p></div></div>${u.missao.q.map((q, i) => `<div class="campo"><label for="${u.id}-r${i}">${q[0]}</label><small id="${u.id}-d${i}">${q[1]}</small><textarea id="${u.id}-r${i}" maxlength="1500" aria-describedby="${u.id}-d${i}"></textarea></div>`).join('')}</div>`;
-  const T = $$('textarea', aula), cheio = () => T.every(t => t.value.trim().length > 2), ja = E.feitas[u.id + 'm'];
+  $('#meio').innerHTML = `<div id="ex" style="justify-content:flex-start"><div class="fala">${zuzu('feliz')}<div><h2 tabindex="-1">${u.missao.nome}</h2><p>Projeto: ${esc(p.n)}</p></div></div>${u.missao.q.map((q, i) => `<div class="campo"><label for="${u.id}-r${i}">${q[0]}</label><small id="${u.id}-d${i}">${q[1]}</small><textarea id="${u.id}-r${i}" maxlength="1500" aria-describedby="${u.id}-d${i}"></textarea>${q[2] ? `<div class="lin"><button class="b cl pq" data-mod="${i}">Usar modelo</button></div>` : ''}</div>`).join('')}</div>`;
+  const T = $$('textarea', aula), cheio = () => T.every(t => t.value.trim().length > 2 && !t.value.includes('___')), ja = E.feitas[u.id + 'm'];
   T.forEach((t, i) => { t.value = r[i] || ''; t.oninput = () => { grava(p.id, x => x.r[u.id] = T.map(y => y.value)); libera(cheio()); }; });
-  pe('', ja ? 'Salvo enquanto você escreve' : 'Vale 30 XP. Salvo enquanto você escreve', ja ? 'Pronto' : 'Concluir missão', () => {
+  // o modelo só entra em campo vazio, para nunca apagar uma resposta; ___ marca o que falta preencher
+  $$('[data-mod]', aula).forEach(b => { const i = +b.dataset.mod, t = T[i], ve = () => b.parentNode.hidden = !!t.value.trim(); ve(); t.addEventListener('input', ve);
+    b.onclick = () => { t.value = u.missao.q[i][2]; t.dispatchEvent(new Event('input')); t.focus(); const k = t.value.indexOf('___'); t.setSelectionRange(k, k + 3); }; });
+  pe('', ja ? 'Salvo enquanto você escreve' : 'Vale 30 XP. Se usar o modelo, troque cada ___ pelo seu texto', ja ? 'Pronto' : 'Concluir missão', () => {
     if (!ja) { E.feitas[u.id + 'm'] = 3; E.dias[dia()] = (E.dias[dia()] || 0) + 30; salva(); confete(); nota([523, 659, 784, 1047], .12); avisa('Missão cumprida: +30 XP'); } fecha(); }, !cheio());
   $('#ex h2').focus({ preventScroll: true });
 }
@@ -294,6 +300,10 @@ document.addEventListener('click', e => {
   else if (b.id === 'copia') { const p = proj(), t = 'Plano: ' + p.n + '\n' + CURSO.map(u => { const r = p.r[u.id] || []; return r.some(Boolean) || p.s[u.id] ? `\n${u.nome}${p.s[u.id] ? ` (nota ${p.s[u.id]} de 5)` : ''}\n` + u.missao.q.map((q, i) => r[i] ? `- ${q[0]}\n  ${r[i]}\n` : '').join('') : ''; }).join(''); copiar(t, 'Plano copiado'); }
   else if (b.id === 'leva') copiar(codigo(), 'Código copiado');
   else if (b.id === 'traz') { let v = ''; pergunta('Colar código', 'Cole aqui o código que começa com PEGA1.', [['Trazer progresso', () => { const ok = restaura(v); desenha(); avisa(ok ? 'Progresso atualizado' : 'Esse código não é válido'); }], ['Cancelar']]); const a = document.createElement('textarea'); a.id = 'txcodigo'; a.setAttribute('aria-label', 'Código de progresso'); a.oninput = () => v = a.value; $('#dlg p').after(a); a.focus(); }
+  else if (b.id === 'zera') {
+    const z = tudo => () => { const n = novo(); n.som = E.som; if (!tudo) { n.proj = E.proj; n.atual = E.atual; } n.ts = Date.now(); E = n; salva(); vai('trilha'); avisa('Progresso zerado'); };
+    pergunta('Zerar progresso?', 'As lições, os pontos e os dias seguidos voltam a zero neste aparelho. Não dá para desfazer.', [['Cancelar'], ['Zerar e manter meus projetos', z(false)], ['Zerar tudo, com os projetos', z(true)]]);
+  }
   else if (b.id === 'apaga') { const p = proj(); pergunta('Excluir projeto?', `As respostas de “${p.n}” serão apagadas.`, [['Manter'], ['Excluir', () => { E.proj[p.id] = { del: true, n: '', r: {}, s: {}, ts: Date.now() }; salva(); desenha(); }]]); }
 });
 document.addEventListener('submit', e => { e.preventDefault(); const n = $('#nproj').value.trim(); if (n) { criaProj(n); desenha(); } });
