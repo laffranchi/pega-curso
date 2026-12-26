@@ -1,4 +1,4 @@
-/* Pega! — trilha, lições, treino e plano. O conteúdo está em dados.js. */
+/* Pega! — trilha, lições, treino e progresso. O conteúdo está em dados.js. */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -93,15 +93,13 @@ async function conecta() {
 /* ---------- consultas ---------- */
 const xpT = () => Object.values(E.dias).reduce((a, b) => a + b, 0);
 const sequencia = () => { let n = 0, i = E.dias[dia()] ? 0 : 1; while (E.dias[dia(i)]) { n++; i++; } return n; };
-const LIC = CURSO.flatMap(u => [...u.licoes.map(l => ({ ...l, u })), { id: u.id + 'm', nome: u.missao.nome, u, missao: 1 }]);
+const LIC = CURSO.flatMap(u => u.licoes.map(l => ({ ...l, u })));
 const lic = id => LIC.find(l => l.id === id);
 const TODOS = LIC.flatMap(l => (l.p || []).map((p, i) => ({ ...p, id: l.id + '.' + i, l })));
 const passo = id => TODOS.find(p => p.id === id);
 const prox = () => LIC.find(l => !E.feitas[l.id]);
 const projs = () => Object.entries(E.proj).filter(([, p]) => !p.del).map(([id, p]) => ({ id, ...p }));
 const proj = () => { const l = projs(); return l.find(p => p.id === E.atual) || l[0]; };
-const grava = (id, f) => { const p = E.proj[id]; f(p); p.ts = Date.now(); salva(); };
-const criaProj = n => { const id = 'p' + Date.now().toString(36); E.proj[id] = { n, r: {}, s: {}, ts: Date.now() }; E.atual = id; salva(); return id; };
 
 /* ---------- som, confete, avisos ---------- */
 let ac; const nota = (fs, t = .1, w = 'triangle') => { if (!E.som) return; try { ac ??= new AudioContext(); ac.resume(); fs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + i * t; o.type = w; o.frequency.value = f; g.gain.setValueAtTime(.13, s); g.gain.exponentialRampToValueAtTime(.001, s + t * 1.8); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + t * 2); }); } catch {} };
@@ -127,14 +125,14 @@ function placar() {
 function desenha() { placar(); $('#tela').innerHTML = { trilha, treino, plano }[V](); }
 function trilha() {
   const p = prox(), hoje = E.dias[dia()] || 0, X = [160, 232, 160, 88, 160], n = Object.keys(E.feitas).filter(lic).length;
-  return `<section id="heroi"><div class="cx"><div><h1>Aprenda a criar ideias que pegam</h1><p>Lições de dois a três minutos com as ideias do livro “Contágio”, aplicadas à impressão 3D. No fim de cada unidade, você escreve algo para usar no seu próximo post.</p>
-  ${p ? `<button class="b" data-aula="${p.id}">${n ? 'Continuar' : 'Começar'}: ${p.nome}</button>` : '<button class="b" data-ir="plano">Curso completo. Ver meu plano</button>'}
+  return `<section id="heroi"><div class="cx"><div><h1>Aprenda a criar ideias que pegam</h1><p>Lições de dois a três minutos com as ideias do livro “Contágio”, aplicadas à impressão 3D. Cada explicação mostra como usar a ideia no seu próximo post.</p>
+  ${p ? `<button class="b" data-aula="${p.id}">${n ? 'Continuar' : 'Começar'}: ${p.nome}</button>` : '<button class="b" data-ir="treino">Curso completo. Treinar</button>'}
   <button class="b cl" id="instala" ${instala ? '' : 'hidden'}>Instalar no celular</button>
   <div class="meta">${hoje >= META ? 'Meta de hoje cumprida' : 'Meta de hoje'}: ${hoje} de ${META} XP<div class="bar"><i style="width:${Math.min(100, hoje / META * 100)}%"></i></div></div></div>${CENA}</div></section>` +
   CURSO.map((u, k) => `<section class="un" id="${u.id}" style="${vars(u)}"><svg class="onda" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V${k % 2 ? 6 : 24}C300 ${k % 2 ? 46 : -14} 800 ${k % 2 ? -14 : 46} 1200 ${k % 2 ? 24 : 6}V34z"/></svg>
   <div class="cx"><div class="txt">${arte(u.arte)}<h2>${u.nome}</h2><p>${u.ideia}</p></div>
-  <div class="trilha" style="height:${(u.licoes.length + 1) * 140}px"><svg viewBox="0 0 320 ${(u.licoes.length + 1) * 140}" aria-hidden="true"><path d="M160 45C250 90 250 140 232 185S170 280 160 325 70 420 88 465${u.licoes.length > 3 ? 'S150 560 160 605' : ''}" fill="none" stroke="${u.fg}" stroke-opacity=".45" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/></svg>
-  ${LIC.filter(l => l.u === u).map((l, i) => { const f = E.feitas[l.id], at = p?.id === l.id; return `<div class="pt" style="left:${X[i]}px;top:${i * 140}px"><button class="no ${f ? 'ok' : at ? 'at' : 'tr'}" data-aula="${l.id}" aria-label="${esc(l.nome)}${f ? ', concluída' : at ? ', próxima' : ', bloqueada'}">${l.missao ? I.lapis : f ? I.ok : at ? I.estrela : I.cad}</button>${f && !l.missao ? estrelas(f, u.id === 'u7' ? '#fff5' : '#0003') : ''}<span>${l.missao ? 'Missão: ' : ''}${l.nome}</span></div>`; }).join('')}</div></div></section>`).join('');
+  <div class="trilha" style="height:${u.licoes.length * 140}px"><svg viewBox="0 0 320 ${u.licoes.length * 140}" aria-hidden="true"><path d="M160 45C250 90 250 140 232 185S170 280 160 325${u.licoes.length > 3 ? ' 70 420 88 465' : ''}" fill="none" stroke="${u.fg}" stroke-opacity=".45" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/></svg>
+  ${LIC.filter(l => l.u === u).map((l, i) => { const f = E.feitas[l.id], at = p?.id === l.id; return `<div class="pt" style="left:${X[i]}px;top:${i * 140}px"><button class="no ${f ? 'ok' : at ? 'at' : 'tr'}" data-aula="${l.id}" aria-label="${esc(l.nome)}${f ? ', concluída' : at ? ', próxima' : ', bloqueada'}">${f ? I.ok : at ? I.estrela : I.cad}</button>${f ? estrelas(f, u.id === 'u7' ? '#fff5' : '#0003') : ''}<span>${l.nome}</span></div>`; }).join('')}</div></div></section>`).join('');
 }
 function treino() {
   const m = Object.keys(E.miss).filter(i => E.miss[i] > 0 && passo(i)), ok = m.length || TODOS.some(p => p.k !== 'c' && E.feitas[p.l.id]);
@@ -143,23 +141,18 @@ function treino() {
   <h2>Casos para lembrar</h2><div class="casos">${c.map(x => `<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>`;
 }
 function plano() {
-  const l = projs(), p = proj(), S = CURSO.slice(1, 7), notas = p ? S.filter(u => p.s[u.id]) : [];
-  const fraco = notas.length === 6 && S.reduce((a, u) => p.s[u.id] < p.s[a.id] ? u : a);
-  return `<section class="pag" id="pag-plano"><div class="cx"><h1>Meu plano</h1><p>As respostas das missões ficam aqui, separadas por projeto.</p>
-  <div class="lin">${l.map(x => `<button class="chip" data-proj="${x.id}" aria-pressed="${x.id === p.id}">${esc(x.n)}</button>`).join('')}<form id="fproj"><input type="text" id="nproj" maxlength="60" aria-label="Nome do novo projeto" placeholder="${l.length ? 'Outro projeto' : 'Nome do seu projeto'}"><button class="b pq">Criar</button></form></div>
-  ${p ? `<p class="dica">${fraco ? `Princípio com menor nota: ${fraco.nome}. Comece por ele.` : `Dê uma nota de 1 a 5 a cada um dos seis princípios. Faltam ${6 - notas.length}.`}</p>` + CURSO.map(u => `<article class="pr" style="${vars(u)}"><h2>${u.nome}</h2><button class="b cl pq" data-aula="${u.id}m">${p.r[u.id]?.some(Boolean) ? 'Editar' : 'Fazer missão'}</button>
-  ${S.includes(u) ? `<div class="nota" role="group" aria-label="Nota de ${u.nome}"><span>Hoje, está em</span>${[1, 2, 3, 4, 5].map(n => `<button data-nota="${u.id}-${n}" class="${n <= p.s[u.id] ? 'on' : ''}" aria-pressed="${n === p.s[u.id]}">${n}</button>`).join('')}</div>` : ''}
-  ${p.r[u.id]?.some(Boolean) ? `<dl>${u.missao.q.map((q, i) => p.r[u.id][i] ? `<div><dt>${q[0]}</dt><dd>${esc(p.r[u.id][i])}</dd></div>` : '').join('')}</dl>` : ''}</article>`).join('') +
-  `<div class="lin"><button class="b" id="copia">Copiar plano</button><button class="b cl" id="apaga">Excluir projeto</button></div>` : `<div class="tre">${zuzu('feliz')}<p>Crie um projeto para começar. Vale um produto, um canal, um serviço ou uma campanha.</p></div>`}
-  <div class="guarda"><h2>Seu progresso</h2><p>Salvo sozinho neste aparelho a cada resposta. Para levar a outro aparelho, copie o código lá de onde você estudou e cole no outro. O app junta os dois sem perder nada.</p><div class="lin"><button class="b pq" id="leva">Copiar código</button><button class="b cl pq" id="traz">Colar código</button><button class="b cl pq" id="zera">Zerar progresso</button></div></div></div></section>`;
+  // as missões saíram na versão 4; respostas escritas antes continuam guardadas e visíveis aqui
+  const n = LIC.filter(l => E.feitas[l.id]).length, p = proj(), l = projs(), tem = p && CURSO.some(u => p.r[u.id]?.some(Boolean));
+  return `<section class="pag" id="pag-plano"><div class="cx"><h1>Seu progresso</h1><p>${n} de ${LIC.length} lições · ${xpT()} XP · ${sequencia()} ${sequencia() === 1 ? 'dia seguido' : 'dias seguidos'}</p>
+  <div class="guarda"><h2>Trocar de celular ou zerar</h2><p>Seu progresso é salvo sozinho neste aparelho. Para levar a outro, copie o código aqui e cole no outro aparelho.</p><div class="lin"><button class="b pq" id="leva">Copiar código</button><button class="b cl pq" id="traz">Colar código</button><button class="b cl pq" id="zera">Zerar progresso</button></div></div>
+  ${tem || l.length > 1 ? `<h2>Suas respostas antigas</h2><div class="lin">${l.map(x => `<button class="chip" data-proj="${x.id}" aria-pressed="${x.id === p.id}">${esc(x.n)}</button>`).join('')}</div>` + CURSO.filter(u => p.r[u.id]?.some(Boolean)).map(u => `<article class="pr" style="${vars(u)}"><h2>${u.nome}</h2><dl>${u.missao.q.map((q, i) => p.r[u.id][i] ? `<div><dt>${q[0]}</dt><dd>${esc(p.r[u.id][i])}</dd></div>` : '').join('')}</dl></article>`).join('') + '<div class="lin"><button class="b" id="copia">Copiar respostas</button><button class="b cl" id="apaga">Excluir respostas</button></div>' : ''}</div></section>`;
 }
 
 /* ---------- lição ---------- */
 const aula = $('#aula'); let ex = null, volta;
 function abre(id) {
   const l = lic(id); volta = id;
-  if (l.missao) A = { id, m: 1 };
-  else { const q = l.sorteio ? mix(TODOS.filter(p => p.k !== 'c')).slice(0, l.sorteio).map(p => p.id) : l.p.map((_, i) => id + '.' + i); A = { id, q, i: 0, tot: q.length, feito: 0, er: [], combo: 0, mx: 0 }; }
+  { const q = l.sorteio ? mix(TODOS.filter(p => p.k !== 'c')).slice(0, l.sorteio).map(p => p.id) : l.p.map((_, i) => id + '.' + i); A = { id, q, i: 0, tot: q.length, feito: 0, er: [], combo: 0, mx: 0 }; }
   mostra();
 }
 function abreTreino() {
@@ -171,8 +164,8 @@ function mostra() {
   aula.hidden = false; document.body.style.overflow = 'hidden'; $('#tela').inert = $('#topo').inert = true;
   const u = A.id === 'treino' ? CURSO[3] : lic(A.id).u; aula.style.cssText = vars(u);
   aula.innerHTML = `<div class="topo"><button class="x" id="sai" aria-label="Sair">${I.x}</button><div class="bar"><i style="width:0"></i></div><span id="combo"></span></div><div id="meio"></div><div id="pe"></div>`;
-  $('#sai').onclick = () => A.m || A.fim || !A.i ? fecha() : pergunta('Sair da lição?', 'O progresso desta lição será perdido.', [['Continuar lição'], ['Sair', fecha]]);
-  A.m ? missao(u) : A.fim ? fim() : rodada();
+  $('#sai').onclick = () => A.fim || !A.i ? fecha() : pergunta('Sair da lição?', 'O progresso desta lição será perdido.', [['Continuar lição'], ['Sair', fecha]]);
+  A.fim ? fim() : rodada();
 }
 const pe = (cls, msg, bt, fn, off) => { const p = $('#pe'); p.className = cls; p.innerHTML = `<div><div class="msg" role="status">${msg}</div><button class="b" id="vai" ${off ? 'disabled' : ''}>${bt}</button></div>`; $('#vai').onclick = fn; };
 const libera = v => { $('#vai').disabled = !v; };
@@ -242,24 +235,7 @@ function conclui() {
 function fim() {
   const f = A.fim, l = lic(A.id), i = LIC.findIndex(x => x.id === A.id), pr = i >= 0 && LIC[i + 1]; $('.topo .bar i', aula).style.width = '100%'; $('#combo').textContent = '';
   $('#meio').innerHTML = `<div id="ex" class="fim">${zuzu('festa')}<h2 tabindex="-1">${l ? 'Lição concluída' : 'Treino concluído'}</h2>${estrelas(f.est, '#0004')}<div class="nums"><div><b>+${f.g}</b>XP</div><div><b>${f.pc}%</b>de primeira</div><div><b>${sequencia()}</b>${sequencia() > 1 ? 'dias seguidos' : 'dia seguido'}</div></div></div>`;
-  pe('', pr?.missao ? 'A seguir: aplique no seu projeto' : '', pr ? pr.missao ? 'Fazer missão' : 'Próxima lição' : 'Concluir', () => pr ? abre(pr.id) : fecha());
-}
-function missao(u) {
-  const p = proj(); $('.topo .bar', aula).style.visibility = 'hidden';
-  if (!p) {
-    $('#meio').innerHTML = `<div id="ex"><div class="fala">${zuzu('uau')}<h2 tabindex="-1">Em qual projeto você quer aplicar?</h2></div><div class="campo"><label for="np">Nome do projeto</label><input type="text" id="np" maxlength="60"><small>Vale um produto, um canal, um serviço ou uma campanha. Dá para criar outros depois.</small></div></div>`;
-    const ir = () => { const n = $('#np').value.trim(); if (n) { criaProj(n); missao(u); } }; pe('', '', 'Criar projeto', ir, true); $('#np').oninput = e => libera(e.target.value.trim()); $('#np').onkeydown = e => e.key === 'Enter' && ir(); $('#np').focus(); return;
-  }
-  const r = p.r[u.id] || [];
-  $('#meio').innerHTML = `<div id="ex" style="justify-content:flex-start"><div class="fala">${zuzu('feliz')}<div><h2 tabindex="-1">${u.missao.nome}</h2><p>Projeto: ${esc(p.n)}</p></div></div>${u.missao.q.map((q, i) => `<div class="campo"><label for="${u.id}-r${i}">${q[0]}</label><small id="${u.id}-d${i}">${q[1]}</small><textarea id="${u.id}-r${i}" maxlength="1500" aria-describedby="${u.id}-d${i}"></textarea>${q[2] ? `<div class="lin"><button class="b cl pq" data-mod="${i}">Usar modelo</button></div>` : ''}</div>`).join('')}</div>`;
-  const T = $$('textarea', aula), cheio = () => T.every(t => t.value.trim().length > 2 && !t.value.includes('___')), ja = E.feitas[u.id + 'm'];
-  T.forEach((t, i) => { t.value = r[i] || ''; t.oninput = () => { grava(p.id, x => x.r[u.id] = T.map(y => y.value)); libera(cheio()); }; });
-  // o modelo só entra em campo vazio, para nunca apagar uma resposta; ___ marca o que falta preencher
-  $$('[data-mod]', aula).forEach(b => { const i = +b.dataset.mod, t = T[i], ve = () => b.parentNode.hidden = !!t.value.trim(); ve(); t.addEventListener('input', ve);
-    b.onclick = () => { t.value = u.missao.q[i][2]; t.dispatchEvent(new Event('input')); t.focus(); const k = t.value.indexOf('___'); t.setSelectionRange(k, k + 3); }; });
-  pe('', ja ? 'Salvo enquanto você escreve' : 'Vale 30 XP. Se usar o modelo, troque cada ___ pelo seu texto', ja ? 'Pronto' : 'Concluir missão', () => {
-    if (!ja) { E.feitas[u.id + 'm'] = 3; E.dias[dia()] = (E.dias[dia()] || 0) + 30; salva(); confete(); nota([523, 659, 784, 1047], .12); avisa('Missão cumprida: +30 XP'); } fecha(); }, !cheio());
-  $('#ex h2').focus({ preventScroll: true });
+  pe('', '', pr ? 'Próxima lição' : 'Concluir', () => pr ? abre(pr.id) : fecha());
 }
 
 /* ---------- instalação e atualização ---------- */
@@ -296,17 +272,15 @@ document.addEventListener('click', e => {
   else if (b.id === 'treinar') abreTreino();
   else if (b.id === 'som') { E.som = !E.som; salva(); placar(); nota([660]); }
   else if (d.proj) { E.atual = d.proj; salva(); desenha(); }
-  else if (d.nota) { const [u, n] = d.nota.split('-'); grava(proj().id, p => p.s[u] = +n); desenha(); $(`[data-nota="${d.nota}"]`).focus({ preventScroll: true }); }
-  else if (b.id === 'copia') { const p = proj(), t = 'Plano: ' + p.n + '\n' + CURSO.map(u => { const r = p.r[u.id] || []; return r.some(Boolean) || p.s[u.id] ? `\n${u.nome}${p.s[u.id] ? ` (nota ${p.s[u.id]} de 5)` : ''}\n` + u.missao.q.map((q, i) => r[i] ? `- ${q[0]}\n  ${r[i]}\n` : '').join('') : ''; }).join(''); copiar(t, 'Plano copiado'); }
+  else if (b.id === 'copia') { const p = proj(), t = 'Respostas: ' + p.n + '\n' + CURSO.map(u => { const r = p.r[u.id] || []; return r.some(Boolean) || p.s[u.id] ? `\n${u.nome}${p.s[u.id] ? ` (nota ${p.s[u.id]} de 5)` : ''}\n` + u.missao.q.map((q, i) => r[i] ? `- ${q[0]}\n  ${r[i]}\n` : '').join('') : ''; }).join(''); copiar(t, 'Plano copiado'); }
   else if (b.id === 'leva') copiar(codigo(), 'Código copiado');
   else if (b.id === 'traz') { let v = ''; pergunta('Colar código', 'Cole aqui o código que começa com PEGA1.', [['Trazer progresso', () => { const ok = restaura(v); desenha(); avisa(ok ? 'Progresso atualizado' : 'Esse código não é válido'); }], ['Cancelar']]); const a = document.createElement('textarea'); a.id = 'txcodigo'; a.setAttribute('aria-label', 'Código de progresso'); a.oninput = () => v = a.value; $('#dlg p').after(a); a.focus(); }
   else if (b.id === 'zera') {
     const z = tudo => () => { const n = novo(); n.som = E.som; if (!tudo) { n.proj = E.proj; n.atual = E.atual; } n.ts = Date.now(); E = n; salva(); vai('trilha'); avisa('Progresso zerado'); };
-    pergunta('Zerar progresso?', 'As lições, os pontos e os dias seguidos voltam a zero neste aparelho. Não dá para desfazer.', [['Cancelar'], ['Zerar e manter meus projetos', z(false)], ['Zerar tudo, com os projetos', z(true)]]);
+    pergunta('Zerar progresso?', 'As lições, os pontos e os dias seguidos voltam a zero neste aparelho. Não dá para desfazer.', projs().some(p => Object.values(p.r).some(r => r.some(Boolean))) ? [['Cancelar'], ['Zerar e manter minhas respostas', z(false)], ['Zerar tudo', z(true)]] : [['Cancelar'], ['Zerar', z(true)]]);
   }
-  else if (b.id === 'apaga') { const p = proj(); pergunta('Excluir projeto?', `As respostas de “${p.n}” serão apagadas.`, [['Manter'], ['Excluir', () => { E.proj[p.id] = { del: true, n: '', r: {}, s: {}, ts: Date.now() }; salva(); desenha(); }]]); }
+  else if (b.id === 'apaga') { const p = proj(); pergunta('Excluir respostas?', `As respostas de “${p.n}” serão apagadas.`, [['Manter'], ['Excluir', () => { E.proj[p.id] = { del: true, n: '', r: {}, s: {}, ts: Date.now() }; salva(); desenha(); }]]); }
 });
-document.addEventListener('submit', e => { e.preventDefault(); const n = $('#nproj').value.trim(); if (n) { criaProj(n); desenha(); } });
 document.addEventListener('keydown', e => {
   if (!A || $('#dlg').open || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === 'Escape') $('#sai').click();

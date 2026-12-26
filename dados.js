@@ -2,7 +2,7 @@
    Tipos de passo (k): c = cartão, q = escolha (a 1ª opção é a certa), t = verdadeiro/falso,
    g = lacunas (___), o = ordenar, m = pares, s = classificar em dois grupos.
    w = explicação. n = "Na prática", mostrado no cartão.
-   Missão: [pergunta, exemplo, modelo para preencher].
+   missao: fora do app desde a versão 4. Fica aqui só para mostrar respostas antigas.
    O progresso é salvo pelo id da lição e pela posição do passo: não troque cartão por exercício
    de lugar, não remova passos e acrescente só no fim. */
 const CURSO = [
@@ -33,9 +33,9 @@ const CURSO = [
     {k:'g',q:'Antes de postar, pergunte: por que alguém ia ___ isto?',a:['enviar'],x:['imprimir','pagar'],w:'Se você não souber responder, mude o começo do post.'}
   ]}],
   missao:{ nome:'Escolha o alvo', q:[
-    ['O que você quer que as pessoas comentem?','Ex.: “tem um site que mostra se o preço da impressora caiu mesmo”.','Quero que digam: “___”.'],
-    ['Quem conta para quem, e quando?','Ex.: um maker conta para o amigo que vai comprar a primeira impressora.','___ conta para ___ quando ___.'],
-    ['Por que hoje quase ninguém comenta?','Ex.: o post explica bem, mas não faz lembrar de ninguém.','Porque hoje o post ___.']]}
+    ['O que você quer que as pessoas comentem?'],
+    ['Quem conta para quem, e quando?'],
+    ['Por que hoje quase ninguém comenta?']]}
 },
 { id:'u1', nome:'Moeda social', cor:'#6a35ff', tom:'#4a1dcc', fg:'#ffffff', arte:'cabine',
   ideia:'A pessoa envia o que a faz ficar bem na foto.',
@@ -58,7 +58,7 @@ const CURSO = [
   { id:'u1c', nome:'Faça parte do grupo', p:[
     {k:'c',t:'As pessoas mostram o que conquistaram',b:'Medalha, nível e selo funcionam porque a pessoa quer mostrar. E, quando mostra, ela fala de você.',n:'Exemplo: um desafio de impressão em que cada participante ganha um selo para postar.'},
     {k:'q',q:'Você vai criar um selo para um desafio de impressão. O que ele precisa ter?',o:['Dar para postar e mostrar aos outros','Valer dinheiro','Ter muitas regras'],w:'Se ninguém vê o selo, ninguém comenta sobre ele.'},
-    {k:'c',t:'Pouco ou para poucos',b:'Há dois jeitos de deixar algo mais desejado. Ter pouco: “só 50 unidades”. Ou ser para poucos: “só para quem é do grupo”.',n:'Mostre um bastidor da Expo3DBr primeiro para o seu grupo. A pessoa se sente de dentro e conta para os amigos.'},
+    {k:'c',t:'Pouco ou para poucos',b:'Há dois jeitos de deixar algo mais desejado. Ter pouco: “só 50 unidades”. Ou ser para poucos: “só para quem é do grupo”.',n:'Mostre uma peça nova primeiro para o seu grupo, antes de postar. A pessoa se sente de dentro e conta para os amigos.'},
     {k:'s',q:'Tem pouco ou é para poucos?',c:['Tem pouco','É para poucos'],i:[['Só 20 peças',0],['Só para quem é do grupo',1],['Só até domingo',0],['Só para convidados',1]],w:'Os dois funcionam. Mas só use se for verdade, senão a pessoa perde a confiança.'},
     {k:'t',q:'Vale escrever “últimas unidades” mesmo com o estoque cheio.',a:false,w:'É mentira, e o cliente descobre. A confiança vale mais que uma venda.'},
     {k:'g',q:'Quem se sente parte do ___ fala dele para os amigos.',a:['grupo'],x:['preço','estoque'],w:'Bastidor, convite e acesso antes dos outros criam essa sensação.'}
@@ -71,9 +71,9 @@ const CURSO = [
     {k:'g',q:'Em vez de dizer só o tema, mostre um ___.',a:['erro'],x:['logotipo','catálogo'],w:'Erro, teste ou cena: os três dão vontade de abrir.'}
   ]}],
   missao:{ nome:'Crie sua moeda social', q:[
-    ['Qual fato sobre o seu projeto faria alguém dizer “sério?”','Ex.: uma peça impressa segura o peso de uma pessoa.','Pouca gente sabe que ___.'],
-    ['Como fica bem na foto quem envia seu post?','Ex.: parece o amigo que entende de filamento.','Quem envia parece alguém que ___.'],
-    ['O que você pode mostrar só para quem é do grupo?','Ex.: bastidores da Expo3DBr antes de todo mundo.','Só para o grupo, vou mostrar ___.']]}
+    ['Qual fato sobre o seu projeto faria alguém dizer “sério?”'],
+    ['Como fica bem na foto quem envia seu post?'],
+    ['O que você pode mostrar só para quem é do grupo?']]}
 },
 { id:'u2', nome:'Gatilhos', cor:'#ffa51f', tom:'#d67c00', fg:'#1c1033', arte:'cafe',
   ideia:'Ligue seu conteúdo a algo que o maker vê sempre.',
@@ -88,7 +88,7 @@ const CURSO = [
   ]},
   { id:'u2b', nome:'Pico ou rotina?', p:[
     {k:'c',t:'Dois tipos de conversa',b:'Uma novidade gera muita conversa hoje e some logo. Uma cena da rotina gera pouca conversa por vez, mas por muito tempo.',n:'Vídeo de lançamento dá pico. Dica de primeira camada volta à lembrança a cada impressão. Use os dois.'},
-    {k:'s',q:'O post dá pico ou serve sempre?',c:['Dá pico','Serve sempre'],i:[['Abertura da Expo3DBr',0],['Primeira camada que não gruda',1],['Lançamento de uma impressora',0],['Como dar preço a uma peça',1]],w:'Evento e lançamento passam. Problema de bancada volta sempre.'},
+    {k:'s',q:'O post dá pico ou serve sempre?',c:['Dá pico','Serve sempre'],i:[['Notícia do dia',0],['Primeira camada que não gruda',1],['Lançamento de uma impressora',0],['Como dar preço a uma peça',1]],w:'Notícia e lançamento passam. Problema de bancada volta sempre.'},
     {k:'q',q:'Você quer ser lembrado o ano inteiro. Qual post ajuda mais?',o:['Uma dica para usar em cada impressão','Uma notícia de hoje','Um meme da semana'],w:'O problema volta, e a pessoa se lembra da sua dica.'},
     {k:'c',t:'O chocolate e o café',b:'O Kit Kat vendia cada vez menos. A marca passou a repetir a mesma ideia: café com Kit Kat. Como muita gente toma café todo dia, as vendas voltaram a subir.',n:'Escolha uma cena e repita. Exemplo: “Pediram orçamento? Abra a calculadora.”'},
     {k:'q',q:'Qual frase segue a ideia do café com Kit Kat?',o:['“Pediram orçamento? Faça a conta antes.”','“Somos a melhor página de 3D”','“Siga para mais dicas”'],w:'Ela junta uma cena que se repete com a sua dica.'}
@@ -104,14 +104,14 @@ const CURSO = [
   { id:'u2d', nome:'Pistas da bancada', p:[
     {k:'c',t:'Comece o post pela cena',b:'O dia do maker tem cenas que se repetem: o rolo que acaba, a peça que solta, o suporte que não sai, o cliente que pede preço.',n:'Use este modelo: “[Cena]? [O que fazer].” Exemplo: “Peça cheia de fios? Comece pela temperatura.”'},
     {k:'q',q:'Qual começo usa uma cena da bancada?',o:['“O suporte não sai da peça?”','“Conheça nossa página”','“Post novo no ar”'],w:'Quem está brigando com o suporte para e lê.'},
-    {k:'m',q:'Ligue a cena à resposta',p:[['Pediram orçamento?','Faça a conta antes'],['Peça vai para o sol?','Veja PLA ou PETG'],['Vai trocar de impressora?','Compare no Confia Maker']]},
+    {k:'m',q:'Ligue a cena à resposta',p:[['Pediram orçamento?','Faça a conta antes'],['Peça vai para o sol?','Veja PLA ou PETG'],['A peça soltou da mesa?','Limpe a mesa antes']]},
     {k:'s',q:'É uma cena da bancada?',c:['Sim','Não'],i:[['O rolo acabou no meio da peça',0],['Qualidade e confiança',1],['A primeira camada não grudou',0],['Inovação para você',1]],w:'Cena é algo que dá para ver ou filmar. O resto é frase pronta.'},
     {k:'t',q:'Você pode usar a mesma cena em vários posts.',a:true,w:'Repetir ajuda a pessoa a ligar aquela cena a você. Mude só o exemplo.'}
   ]}],
   missao:{ nome:'Plante um gatilho', q:[
-    ['Que cenas o seu público vê toda semana?','Ex.: rolo acabando, primeira camada soltando, cliente pedindo preço.','Toda semana ele vê: ___, ___ e ___.'],
-    ['Qual delas acontece bem na hora em que ele precisa de você?','Ex.: cliente pedindo preço, porque ele precisa fazer a conta.','A melhor cena é ___, porque nessa hora ele precisa de ___.'],
-    ['Junte a cena com o que a pessoa deve fazer.','Ex.: “Pediram orçamento? Faça a conta antes de responder.”','“___? ___.”']]}
+    ['Que cenas o seu público vê toda semana?'],
+    ['Qual delas acontece bem na hora em que ele precisa de você?'],
+    ['Junte a cena com o que a pessoa deve fazer.']]}
 },
 { id:'u3', nome:'Emoção', cor:'#ff4d8d', tom:'#cc2463', fg:'#1c1033', arte:'violao',
   ideia:'Quem sente algo forte manda para alguém.',
@@ -145,9 +145,9 @@ const CURSO = [
     {k:'t',q:'Mostrar uma falha afasta o público.',a:false,w:'Falha gera riso e aproxima. Todo maker já teve uma.'}
   ]}],
   missao:{ nome:'Suba até a emoção', q:[
-    ['O que o seu projeto faz? Pergunte “e daí?” até chegar a uma pessoa.','Ex.: imprimo um botão → o rádio liga → o avô ouve a rádio dele.','Eu ___ → isso faz ___ → e a pessoa ___.'],
-    ['Que emoção forte combina: riso, espanto, empolgação ou raiva?','Ex.: empolgação de ver um objeto antigo funcionar.','A emoção é ___, porque a pessoa vê ___.'],
-    ['Escreva a primeira frase do vídeo com essa emoção.','Ex.: “Esse carrinho era do meu pai.”','“___”']]}
+    ['O que o seu projeto faz? Pergunte “e daí?” até chegar a uma pessoa.'],
+    ['Que emoção forte combina: riso, espanto, empolgação ou raiva?'],
+    ['Escreva a primeira frase do vídeo com essa emoção.']]}
 },
 { id:'u4', nome:'Público', cor:'#1f5eff', tom:'#0b3fc4', fg:'#ffffff', arte:'fones',
   ideia:'As pessoas copiam o que veem os outros fazendo.',
@@ -155,15 +155,15 @@ const CURSO = [
   { id:'u4a', nome:'Ver para copiar', p:[
     {k:'c',t:'Os fones brancos',b:'Quando o iPod saiu, quase todo fone era preto. O dele era branco. Na rua, todo mundo via quantas pessoas usavam, e mais gente queria um.',n:'Mostre a peça na mão de quem usa, e não só na mesa da impressora.'},
     {k:'q',q:'Qual foto faz mais gente querer a peça?',o:['Um cliente usando a peça','A peça sozinha na mesa','A tela do fatiador'],w:'Ver alguém usando mostra que outras pessoas já escolheram aquilo.'},
-    {k:'c',t:'Restaurante cheio parece bom',b:'Na dúvida, a gente copia os outros. O livro chama isso de prova social. Mas só dá para copiar o que se vê.',n:'Mostre pessoas de verdade: fotos de clientes, comentários e público nos eventos. Peça autorização antes.'},
+    {k:'c',t:'Restaurante cheio parece bom',b:'Na dúvida, a gente copia os outros. O livro chama isso de prova social. Mas só dá para copiar o que se vê.',n:'Mostre pessoas de verdade: fotos de clientes, comentários e peças que seguidores imprimiram. Peça autorização antes.'},
     {k:'g',q:'Na dúvida, as pessoas ___ o que os outros fazem.',a:['copiam'],x:['escondem','apagam'],w:'Por isso, mostre gente usando, participando e gostando.'},
-    {k:'s',q:'Mostra gente usando?',c:['Sim','Não'],i:[['Foto enviada por um cliente',0],['Desenho da peça no computador',1],['Público cheio na Expo3DBr',0],['Lista de medidas',1]],w:'Desenho e medidas também ajudam, mas não mostram outras pessoas.'},
+    {k:'s',q:'Mostra gente usando?',c:['Sim','Não'],i:[['Foto enviada por um cliente',0],['Desenho da peça no computador',1],['Seguidor mostrando a peça que imprimiu',0],['Lista de medidas',1]],w:'Desenho e medidas também ajudam, mas não mostram outras pessoas.'},
     {k:'t',q:'Foto de cliente usando a peça ajuda a vender.',a:true,w:'Quem está em dúvida vê que outra pessoa já comprou e usou.'}
   ]},
   { id:'u4b', nome:'A peça faz propaganda', p:[
     {k:'c',t:'O e-mail que se divulgava',b:'Cada mensagem do Hotmail terminava com um convite para criar uma conta. Quem recebia via que o amigo usava. Assim o serviço cresceu rápido.',n:'Faça cada peça levar seu nome. Pode ser uma marca pequena embaixo ou um cartão com QR code.'},
     {k:'q',q:'Como fazer cada peça vendida trazer gente nova?',o:['Colocar seu @ em um lugar discreto','Vender sem nenhuma identificação','Mandar dez mensagens ao cliente'],w:'Quando alguém perguntar “onde comprou?”, a resposta estará na peça.'},
-    {k:'c',t:'Deixe algo que fica',b:'Pulseira, sacola e adesivo continuam aparecendo depois do uso. São lembranças que outras pessoas veem.',n:'Na Expo3DBr, um chaveiro impresso na mochila mostra o evento por meses.'},
+    {k:'c',t:'Deixe algo que fica',b:'Pulseira, sacola e adesivo continuam aparecendo depois do uso. São lembranças que outras pessoas veem.',n:'Mande um chaveiro impresso junto com o pedido. Na mochila do cliente, ele mostra seu trabalho por meses.'},
     {k:'s',q:'Os outros continuam vendo depois?',c:['Sim','Não'],i:[['Chaveiro na mochila',0],['E-mail de agradecimento',1],['Adesivo no notebook',0],['Conversa por telefone',1]],w:'Escolha brindes que a pessoa use à vista dos outros.'},
     {k:'q',q:'Qual brinde faz mais gente perguntar sobre você?',o:['Um chaveiro curioso com seu @','Um papel com seus preços','Um arquivo por e-mail'],w:'O chaveiro sai de casa com a pessoa e chama atenção.'}
   ]},
@@ -183,9 +183,9 @@ const CURSO = [
     {k:'g',q:'Se a peça fica escondida, mostre em um ___.',a:['vídeo'],x:['orçamento','cadastro'],w:'Antes e depois é o formato mais fácil para começar.'}
   ]}],
   missao:{ nome:'Torne visível', q:[
-    ['Hoje, dá para ver que alguém usa o seu projeto? Como?','Ex.: não. A peça fica dentro da gaveta.','Hoje as pessoas ___ ver, porque ___.'],
-    ['O que pode continuar à vista depois do uso?','Ex.: um chaveiro impresso com o nosso @.','Vou deixar ___ com ___.'],
-    ['Que prova real você já tem de que as pessoas usam?','Ex.: fotos de peças enviadas por seguidores, com autorização.','Já tenho ___. Vou mostrar em ___.']]}
+    ['Hoje, dá para ver que alguém usa o seu projeto? Como?'],
+    ['O que pode continuar à vista depois do uso?'],
+    ['Que prova real você já tem de que as pessoas usam?']]}
 },
 { id:'u5', nome:'Valor prático', cor:'#b9e82f', tom:'#86b300', fg:'#1c1033', arte:'milho',
   ideia:'Dica útil é enviada porque ajudar faz bem.',
@@ -203,7 +203,7 @@ const CURSO = [
     {k:'q',q:'O cliente achou cara a peça de conserto. Qual resposta ajuda mais?',o:['Comparar com o preço de um aparelho novo','Dizer que o filamento é bom','Dar desconto logo de cara'],w:'Perto do aparelho novo, a peça parece barata. Use preços reais.'},
     {k:'c',t:'R$ 10 nem sempre parecem iguais',b:'R$ 10 a menos em uma peça de R$ 35 parece muito. R$ 10 a menos em uma impressora de R$ 3.000 parece nada.',n:'Em produto barato, um desconto pequeno já aparece. Em produto caro, vale mais oferecer um brinde ou ajuda.'},
     {k:'q',q:'Onde um desconto de R$ 10 chama mais atenção?',o:['Em um chaveiro de R$ 35','Em um curso de R$ 500','Em uma impressora de R$ 3.000'],w:'Quanto menor o preço, maior parece o desconto.'},
-    {k:'t',q:'Vale subir o preço antes só para mostrar um desconto maior.',a:false,w:'Isso é propaganda enganosa. O Confia Maker existe justamente para mostrar se o preço caiu mesmo.'}
+    {k:'t',q:'Vale subir o preço antes só para mostrar um desconto maior.',a:false,w:'Isso é propaganda enganosa. Mostre só desconto de verdade.'}
   ]},
   { id:'u5c', nome:'Desconto em % ou em R$?', p:[
     {k:'c',t:'A regra dos 100',b:'O produto custa menos de R$ 100? Mostre o desconto em %. Custa mais de R$ 100? Mostre em reais. Assim você sempre usa o número que parece maior.',n:'Chaveiro de R$ 20: “25% de desconto”. Impressora de R$ 2.000: “R$ 200 de desconto”.'},
@@ -222,9 +222,9 @@ const CURSO = [
     {k:'o',q:'Monte um carrossel “X ou Y” na ordem',a:['O problema: “sua peça derreteu?”','A escolha: PLA ou PETG','A regra: vai pegar sol? PETG','O pedido: “manda pra aquele amigo…”'],w:'Copie essa ordem no próximo carrossel. Só mude o assunto.'}
   ]}],
   missao:{ nome:'Embale algo útil', q:[
-    ['Que problema chato você sabe resolver em um minuto?','Ex.: descobrir quanto custa de verdade uma impressão.','Eu sei resolver: ___.'],
-    ['Quem é a pessoa que receberia essa dica?','Ex.: o amigo que comprou a primeira impressora este mês.','O amigo que ___.'],
-    ['Escreva o título e três pontos.','Ex.: “3 custos que você esquece”: energia, falhas e desgaste.','Título: “3 ___”. Pontos: 1) ___ 2) ___ 3) ___']]}
+    ['Que problema chato você sabe resolver em um minuto?'],
+    ['Quem é a pessoa que receberia essa dica?'],
+    ['Escreva o título e três pontos.']]}
 },
 { id:'u6', nome:'Histórias', cor:'#12cdb8', tom:'#07998a', fg:'#1c1033', arte:'cavalo',
   ideia:'Conte uma história que não funciona sem você.',
@@ -239,7 +239,7 @@ const CURSO = [
   { id:'u6b', nome:'Viral que não ajuda', p:[
     {k:'c',t:'O homem de tutu',b:'Um homem de saia de balé pulou na piscina das Olimpíadas com o nome de um site no corpo. Todos comentaram o pulo. Quase ninguém se lembrou do site.',n:'Dança da moda ao lado da impressora pode ter muitas visualizações, mas ninguém se lembra do que você faz.'},
     {k:'q',q:'Qual vídeo faz a pessoa se lembrar de que você imprime em 3D?',o:['Uma peça impressa conserta um brinquedo','Uma dança perto da impressora','Um sorteio de celular'],w:'No primeiro, a impressão 3D faz parte do que acontece.'},
-    {k:'c',t:'Visualização não é o objetivo',b:'Uma marca de água fez um vídeo com bebês de patins. Milhões viram, mas as vendas caíram. O vídeo não tinha ligação com a água.',n:'Escolha o objetivo antes: envio, seguidor novo, visita ao Confia Maker ou pedido de orçamento.'},
+    {k:'c',t:'Visualização não é o objetivo',b:'Uma marca de água fez um vídeo com bebês de patins. Milhões viram, mas as vendas caíram. O vídeo não tinha ligação com a água.',n:'Escolha o objetivo antes: envio, seguidor novo, comentário ou pedido de orçamento.'},
     {k:'t',q:'Muitas visualizações sempre trazem clientes.',a:false,w:'Só trazem se o vídeo tiver ligação com o que você vende.'},
     {k:'s',q:'A impressão 3D faz parte da história?',c:['Faz parte','Não faz'],i:[['A peça impressa faz o rádio tocar',0],['Meme com seu logotipo no fim',1],['Teste para ver se o gancho aguenta',0],['Sorteio de celular',1]],w:'Tire a impressão 3D da história. Se nada muda, ela não fazia parte.'}
   ]},
@@ -251,19 +251,19 @@ const CURSO = [
     {k:'o',q:'Do que a pessoa esquece primeiro até o que ela mais lembra',a:['A temperatura do bico','O nome do cliente','A peça que resolveu o problema'],w:'Ponha você e a impressão 3D na parte que ela mais lembra: a solução.'}
   ]},
   { id:'u6d', nome:'Seu roteiro de Reels', p:[
-    {k:'c',t:'Quatro cenas e pronto',b:'Cena 1: o problema. Cena 2: a tentativa que não deu certo. Cena 3: a peça sendo feita. Cena 4: tudo funcionando.',n:'O mesmo roteiro serve para o Confia Maker: a pessoa quase compra, confere o preço, vê que não caiu e decide melhor.'},
+    {k:'c',t:'Quatro cenas e pronto',b:'Cena 1: o problema. Cena 2: a tentativa que não deu certo. Cena 3: a peça sendo feita. Cena 4: tudo funcionando.',n:'Grave cada cena com poucos segundos. Exemplo: botão quebrado, loja sem a peça, impressora trabalhando, rádio tocando.'},
     {k:'s',q:'É o problema ou a solução?',c:['Problema','Solução'],i:[['O botão do rádio quebrou',0],['A peça nova encaixou',1],['Ninguém vende a peça',0],['O rádio voltou a tocar',1]],w:'Comece pelo problema e termine pela solução.'},
-    {k:'q',q:'Qual vídeo divulga melhor o Confia Maker?',o:['A pessoa ia comprar, conferiu o preço e mudou de ideia','Uma lista com todas as funções','Um meme com o logotipo no fim'],w:'O site muda o que acontece na história. Use um caso real.'},
+    {k:'q',q:'Qual vídeo mostra melhor o seu trabalho?',o:['A cafeteira parou, e a peça impressa resolveu','Uma lista com tudo o que você faz','Um meme com o logotipo no fim'],w:'A peça muda o que acontece na história. Use um caso real.'},
     {k:'o',q:'Monte as quatro cenas na ordem',a:['O rádio do avô não liga','Ninguém vende o botão','O botão é modelado e impresso','O avô liga o rádio'],w:'Troque o rádio pelo seu próximo conserto e grave.'},
     {k:'t',q:'Em um vídeo patrocinado, basta mostrar o logotipo no fim.',a:false,w:'Mostre o produto resolvendo algo no vídeo. E avise que é publicidade.'}
   ]}],
   missao:{ nome:'Construa seu cavalo', q:[
-    ['Que história real mostra o seu projeto resolvendo algo?','Ex.: um seguidor consertou o rádio do avô.','___ tinha um problema com ___, e eu ajudei com ___.'],
-    ['Conte em três frases: problema, solução e final.','Ex.: O botão quebrou. Imprimimos um igual. O rádio tocou.','O problema: ___. A solução: ___. O final: ___.'],
-    ['Conte sem citar o seu projeto. O que falta na história?','Ex.: sem a peça impressa, o rádio não volta a tocar.','Sem ___, a história não teria ___.']]}
+    ['Que história real mostra o seu projeto resolvendo algo?'],
+    ['Conte em três frases: problema, solução e final.'],
+    ['Conte sem citar o seu projeto. O que falta na história?']]}
 },
 { id:'u7', nome:'Mão na massa', cor:'#1c1033', tom:'#000000', fg:'#ffffff', arte:'foguete',
-  ideia:'Junte tudo e saia com um post pronto.',
+  ideia:'Junte tudo e use no seu próximo post.',
   licoes:[
   { id:'u7a', nome:'Qual motivo usar?', p:[
     {k:'c',t:'Escolha pelo objetivo',b:'Você já conhece os seis motivos. Agora é escolher um para cada post.',n:'Tem uma dica? Valor prático. Um teste incrível? Moeda social. Um conserto com significado? História e emoção.'},
@@ -281,8 +281,8 @@ const CURSO = [
   ]},
   { id:'u7c', nome:'Desafio final', sorteio:12, p:[] }],
   missao:{ nome:'Plano de sete dias', q:[
-    ['Quais dois motivos você vai testar primeiro? Por quê?','Ex.: valor prático e gatilho, porque já tenho as dicas.','Vou testar ___ e ___, porque ___.'],
-    ['O que você vai publicar em sete dias?','Ex.: um carrossel “X ou Y” e um Reels de conserto.','Vou publicar ___ e ___.'],
-    ['Que número vai mostrar se funcionou?','Ex.: quantas pessoas enviaram, comparado com os últimos posts.','Vou olhar ___ e comparar com ___.'],
-    ['Escreva o post: gancho, regra simples e “manda pra aquele amigo que…”.','Ex.: “PLA ou PETG?” Vai pegar sol? PETG. Manda pra aquele amigo que imprime tudo em PLA.','“___ ou ___?” Se ___, use ___. Manda pra aquele amigo que ___.']]}
+    ['Quais dois motivos você vai testar primeiro? Por quê?'],
+    ['O que você vai publicar em sete dias?'],
+    ['Que número vai mostrar se funcionou?'],
+    ['Escreva o post: gancho, regra simples e “manda pra aquele amigo que…”.']]}
 }];
